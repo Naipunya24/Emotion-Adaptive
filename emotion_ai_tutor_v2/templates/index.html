@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EmoLearn · Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="student-page">
+
+<!-- ════════ HEADER ════════ -->
+<header class="site-header">
+  <div class="logo">
+    <span class="logo-icon">⬡</span>
+    <span class="logo-text">EmoLearn</span>
+    <span class="version-tag">v2</span>
+  </div>
+  <nav>
+    <span class="student-id-display" id="studentIdDisplay"></span>
+    <a href="/dashboard" class="btn btn-outline">Teacher Dashboard →</a>
+  </nav>
+</header>
+
+<!-- ════════ HERO ════════ -->
+<main class="student-main">
+  <section class="hero">
+    <h1>How are you<br/><em>feeling right now?</em></h1>
+    <p class="subtitle">Your teacher sees your emotional state in real time — it helps them teach better.</p>
+  </section>
+
+  <!-- ════════ TWO INPUT CARDS ════════ -->
+  <div class="card-grid">
+
+    <!-- CAMERA CARD -->
+    <div class="card" id="camera-card">
+      <div class="card-header">
+        <span class="card-icon">📷</span>
+        <h2>Face Scan</h2>
+      </div>
+
+      <div class="video-wrapper">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="snapshot" style="display:none"></canvas>
+        <div class="video-overlay" id="video-overlay"><span>Camera off</span></div>
+      </div>
+
+      <div class="camera-controls">
+        <button class="btn btn-primary" id="startCameraBtn">Start Camera</button>
+        <button class="btn btn-accent"  id="captureBtn" disabled>Detect Face</button>
+      </div>
+
+      <!-- Face result mini-badge -->
+      <div class="mini-result" id="faceResultMini">
+        <span class="mini-label">Face emotion:</span>
+        <span class="mini-value" id="faceValue">–</span>
+      </div>
+    </div>
+
+    <!-- TEXT CARD -->
+    <div class="card" id="text-card">
+      <div class="card-header">
+        <span class="card-icon">💬</span>
+        <h2>How do you feel?</h2>
+      </div>
+
+      <p class="card-hint">Type anything — "I'm lost", "This is great!", "I'm bored."</p>
+
+      <textarea
+        id="textInput"
+        class="text-input"
+        rows="5"
+        placeholder="Express yourself here…"
+        maxlength="500"
+      ></textarea>
+      <div class="char-count"><span id="charCount">0</span> / 500</div>
+
+      <button class="btn btn-primary" id="analyzeTextBtn">Analyse My Text</button>
+
+      <!-- Text result mini-badge -->
+      <div class="mini-result" id="textResultMini">
+        <span class="mini-label">Text emotion:</span>
+        <span class="mini-value" id="textValue">–</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ FUSION PANEL ════════ -->
+  <div class="fusion-panel" id="fusionPanel">
+    <div class="fusion-header">
+      <span class="fusion-icon">🔀</span>
+      <h2>Multimodal Emotion Fusion</h2>
+      <span class="fusion-badge">60% face · 40% text</span>
+    </div>
+
+    <div class="fusion-grid">
+      <div class="fusion-source">
+        <div class="fsrc-label">Face Emotion</div>
+        <div class="fsrc-value" id="fuseFace">–</div>
+      </div>
+      <div class="fusion-plus">+</div>
+      <div class="fusion-source">
+        <div class="fsrc-label">Text Emotion</div>
+        <div class="fsrc-value" id="fuseText">–</div>
+      </div>
+      <div class="fusion-equals">=</div>
+      <div class="fusion-source final">
+        <div class="fsrc-label">Final Emotion</div>
+        <div class="fsrc-value final-val" id="fuseFinal">–</div>
+      </div>
+    </div>
+
+    <!-- Suggestion shown to student -->
+    <div class="student-suggestion" id="studentSuggestion" style="display:none">
+      <span class="sug-icon">💡</span>
+      <span id="suggestionText"></span>
+    </div>
+
+    <!-- Alert to student (if struggling) -->
+    <div class="student-alert" id="studentAlert" style="display:none">
+      ⚠️ Your teacher has been notified and will help you shortly.
+    </div>
+
+    <!-- Submit both at once -->
+    <div style="text-align:center; margin-top:1rem;">
+      <button class="btn btn-primary btn-lg" id="submitBothBtn">
+        📤 Capture + Analyse Together
+      </button>
+    </div>
+  </div>
+
+  <!-- ════════ EMOTION LEGEND ════════ -->
+  <div class="legend">
+    <span class="chip chip-engaged">😊 Engaged</span>
+    <span class="chip chip-confused">😕 Confused</span>
+    <span class="chip chip-frustrated">😤 Frustrated</span>
+    <span class="chip chip-bored">😴 Bored</span>
+    <span class="chip chip-sad">😢 Sad</span>
+    <span class="chip chip-neutral">😐 Neutral</span>
+  </div>
+
+</main>
+
+<!-- ════════ TOAST ════════ -->
+<div class="toast" id="toast"></div>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>

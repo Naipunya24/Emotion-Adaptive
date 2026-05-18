@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EmoLearn · Teacher Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-page">
+
+<!-- ════════ HEADER ════════ -->
+<header class="site-header">
+  <div class="logo">
+    <span class="logo-icon">⬡</span>
+    <span class="logo-text">EmoLearn</span>
+    <span class="badge">Teacher View</span>
+  </div>
+  <nav class="dash-nav">
+    <span class="live-dot"></span>
+    <span class="live-label">Live</span>
+    <span class="last-update" id="lastUpdate">–</span>
+    <button class="btn btn-outline" id="refreshBtn">↺ Refresh</button>
+    <button class="btn btn-danger"  id="clearBtn">Clear Session</button>
+    <a href="/" class="btn btn-outline">Student Page</a>
+  </nav>
+</header>
+
+<main class="dash-main">
+
+  <!-- ════════ PANEL 1 — STAT CARDS ════════ -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-body">
+        <div class="stat-value" id="totalCount">–</div>
+        <div class="stat-label">Readings Logged</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" id="dominantIcon">–</div>
+      <div class="stat-body">
+        <div class="stat-value" id="dominantEmotion">–</div>
+        <div class="stat-label">Dominant Emotion</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-body">
+        <div class="stat-value" id="totalStudents">–</div>
+        <div class="stat-label">Unique Students</div>
+      </div>
+    </div>
+    <div class="stat-card alert-count-card">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-body">
+        <div class="stat-value danger" id="alertCount">–</div>
+        <div class="stat-label">Alert Readings</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ PANEL 2 — SMART ALERTS ════════ -->
+  <section class="dash-panel alerts-panel" id="alertsPanel">
+    <div class="panel-header">
+      <span class="panel-icon">🚨</span>
+      <h2>Smart Alerts</h2>
+      <span class="panel-count" id="alertBadge">0</span>
+    </div>
+    <div id="alertsList">
+      <div class="empty-panel">No alerts yet — all students seem fine!</div>
+    </div>
+  </section>
+
+  <!-- ════════ PANEL 3 — CHARTS ════════ -->
+  <section class="charts-row">
+    <div class="chart-card">
+      <h3>📊 Emotion Distribution</h3>
+      <div class="chart-wrap pie-wrap">
+        <canvas id="pieChart"></canvas>
+      </div>
+      <div class="chart-legend" id="pieLegend"></div>
+    </div>
+    <div class="chart-card">
+      <h3>📊 Emotion Counts</h3>
+      <div class="chart-wrap">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ PANEL 4 — TREND GRAPH ════════ -->
+  <section class="chart-card full-width">
+    <h3>📈 Emotion Trend <span class="muted">(last 10 readings)</span></h3>
+    <div class="chart-wrap trend-wrap">
+      <canvas id="trendChart"></canvas>
+    </div>
+    <div class="trend-sequence" id="trendSequence"></div>
+  </section>
+
+  <!-- ════════ PANEL 5 — AI SUGGESTIONS ════════ -->
+  <section class="dash-panel suggestion-panel">
+    <div class="panel-header">
+      <span class="panel-icon">🧠</span>
+      <h2>AI Teaching Suggestion</h2>
+    </div>
+    <div class="suggestion-body" id="suggestionBody">
+      <div class="sug-dominant">
+        Dominant: <strong id="sugDominant">–</strong>
+      </div>
+      <div class="sug-text" id="sugText">Waiting for data…</div>
+    </div>
+  </section>
+
+  <!-- ════════ PANEL 6 — STUDENT SUMMARY ════════ -->
+  <section class="dash-panel full-width">
+    <div class="panel-header">
+      <span class="panel-icon">👨‍🎓</span>
+      <h2>Student Summary</h2>
+    </div>
+    <div class="student-summary-grid" id="studentSummaryGrid">
+      <div class="empty-panel">No students yet.</div>
+    </div>
+  </section>
+
+  <!-- ════════ PANEL 7 — RECENT LOG ════════ -->
+  <section class="chart-card full-width">
+    <h3>🗒️ Recent Readings</h3>
+    <div class="table-wrap">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student</th>
+            <th>Face</th>
+            <th>Text</th>
+            <th>Final</th>
+            <th>Source</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="logBody">
+          <tr><td colspan="7" class="empty-row">No data yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
